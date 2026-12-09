@@ -9,7 +9,6 @@ a kereszteződést és az elsőbbségi szabályokat. A TraCI interfészen keresz
 vezérli a saját járművet (ego), és hozzáadja a V2X-réteget: az érzékelők modelljét (látószög,
 hatótávolság, takarás), a CAM- és CPM-üzeneteket és a rádiós csatornát.
 
-
 1. Fejlesztőeszközök és verziók
 
     SUMO 1.28.0 (eclipse-sumo Python-csomag; sumo, sumo-gui, netconvert)
@@ -27,7 +26,6 @@ A dolgozat eredményei SUMO 1.28.0-val készültek. Ha pontosan ezt a verziót s
 A kísérletekhez ténylegesen használt összes csomag pontos verzióját a
 requirements-pontos.txt rögzíti. Ugyanez a környezet így állítható elő:
     pip install -r requirements-pontos.txt
-
 
 2. Indítás
 
@@ -50,7 +48,6 @@ Az ablak négy lapból áll:
 
 Az ablak alján lévő naplóban követhetők a futó programrészek üzenetei.
 
-
 3. A bemutató rajzai és színei
 
     narancssárga autó:    a saját jármű (ego)
@@ -70,7 +67,6 @@ A fontos eseményeknél a lejátszás rövid időre megáll, és a napló időb�
 Azonos véletlenmaggal ugyanaz a forgalmi helyzet ismétlődik, így például az A és a D
 konfiguráció ugyanazon a helyzeten hasonlítható össze.
 
-
 4. Kézi futtatás (a mappában nyitott parancssorból)
 
     pip install -r requirements.txt
@@ -88,7 +84,6 @@ A dolgozatban szereplő 7800 futás eredményei az eredmenyek/osszes-futas.csv f
 megtalálhatók, így a "4. Kiértékelés" azonnal elvégezhető. A kísérletsor újrafuttatásához
 előbb a "Korábbi eredmények archiválása" gombbal tegye félre ezt a fájlt.
 
-
 5. A vizsgált szituációk és konfigurációk
 
 S1, takart gyalogos: kétirányú út kijelölt gyalogátkelővel; közvetlenül az átkelő előtt
@@ -101,7 +96,6 @@ A: csak saját szenzorok
 B: saját szenzorok és CAM
 C: ezen felül CPM a járművektől
 D: ezen felül egy kamerával felszerelt, CPM-et küldő RSU
-
 
 6. Fájlok
 
@@ -120,7 +114,6 @@ D: ezen felül egy kamerával felszerelt, CPM-et küldő RSU
     requirements-pontos.txt: a kísérletekhez ténylegesen használt csomagverziók
     olvassel.txt, readme.txt: magyar és angol nyelvű leírás
 
-
 7. A kimenet mezői (eredmenyek/osszes-futas.csv)
 
     utkozott:            történt-e ütközés
@@ -135,7 +128,6 @@ D: ezen felül egy kamerával felszerelt, CPM-et küldő RSU
     celv2x:              V2X-képes volt-e a keresztező jármű (S2)
     tevesriasztas:       fékezett-e az ego a gyalogos elindulása előtt (S1)
     hiba:                hibaüzenet, ha egy futás hibával leállt
-
 
 8. Hibaelhárítás
 
