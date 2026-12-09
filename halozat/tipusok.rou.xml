@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes>
+    <vType id="egotipus" vClass="passenger" length="4.5" width="1.8" minGap="2.5" accel="2.6" decel="7.0" emergencyDecel="9.0" maxSpeed="20" color="192,106,28"/>
+    <vType id="autotipus" vClass="passenger" length="4.5" width="1.8" minGap="2.5" accel="2.6" decel="4.5" emergencyDecel="9.0" maxSpeed="20" sigma="0.5" color="140,150,165"/>
+    <vType id="gyalogostipus" vClass="pedestrian" length="0.3" width="0.6" maxSpeed="2.0" color="232,177,0"/>
+</routes>

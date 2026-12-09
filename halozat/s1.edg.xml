@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<edges>
+    <edge id="wc" from="w" to="c" numLanes="1" speed="13.89" width="3.5" sidewalkWidth="2.5"/>
+    <edge id="cw" from="c" to="w" numLanes="1" speed="13.89" width="3.5" sidewalkWidth="2.5"/>
+    <edge id="ce" from="c" to="e" numLanes="1" speed="13.89" width="3.5" sidewalkWidth="2.5"/>
+    <edge id="ec" from="e" to="c" numLanes="1" speed="13.89" width="3.5" sidewalkWidth="2.5"/>
+</edges>

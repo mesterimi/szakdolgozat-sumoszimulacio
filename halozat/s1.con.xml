@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<connections>
+    <crossing node="c" edges="ce ec" priority="true" width="4.0"/>
+</connections>

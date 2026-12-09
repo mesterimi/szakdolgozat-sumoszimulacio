@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <input>
+        <net-file value="s2.net.xml"/>
+        <route-files value="tipusok.rou.xml"/>
+        <additional-files value="s2.poly.xml"/>
+    </input>
+    <processing>
+        <pedestrian.model value="striping"/>
+        <collision.action value="none"/>
+        <time-to-teleport value="-1"/>
+    </processing>
+    <report>
+        <no-step-log value="true"/>
+        <no-warnings value="true"/>
+        <duration-log.disable value="true"/>
+        <xml-validation value="never"/>
+        <xml-validation.net value="never"/>
+    </report>
+</configuration>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<edges>
+    <edge id="wj" from="w" to="j" numLanes="1" speed="13.89" width="3.5" priority="2"/>
+    <edge id="jw" from="j" to="w" numLanes="1" speed="13.89" width="3.5" priority="2"/>
+    <edge id="ej" from="e" to="j" numLanes="1" speed="13.89" width="3.5" priority="2"/>
+    <edge id="je" from="j" to="e" numLanes="1" speed="13.89" width="3.5" priority="2"/>
+    <edge id="sj" from="s" to="j" numLanes="1" speed="13.89" width="3.5" priority="1"/>
+    <edge id="js" from="j" to="s" numLanes="1" speed="13.89" width="3.5" priority="1"/>
+    <edge id="nj" from="n" to="j" numLanes="1" speed="13.89" width="3.5" priority="1"/>
+    <edge id="jn" from="j" to="n" numLanes="1" speed="13.89" width="3.5" priority="1"/>
+</edges>
