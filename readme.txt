@@ -11,7 +11,6 @@ CAM and CPM messages, and the radio channel.
 
 Note: file, folder and variable names in the source code and the user interface are in Hungarian.
 
-
 1. Development tools and versions
 
     SUMO 1.28.0 (eclipse-sumo Python package; sumo, sumo-gui, netconvert)
@@ -28,7 +27,6 @@ The results in the thesis were produced with SUMO 1.28.0. To install exactly thi
 The exact versions of all packages actually used for the experiments are pinned in
 requirements-pontos.txt. The same environment can be reproduced with:
     pip install -r requirements-pontos.txt
-
 
 2. Starting the program
 
@@ -51,7 +49,6 @@ The window has four tabs:
 
 The log at the bottom of the window shows the messages of the running parts.
 
-
 3. Drawings and colours in the demo
 
     orange car:          the ego vehicle
@@ -70,7 +67,6 @@ At important events the playback pauses briefly and the log prints them with a t
 The same random seed reproduces the same traffic situation, so for example configurations
 A and D can be compared on the same situation.
 
-
 4. Manual run (from a command prompt opened in this folder)
 
     pip install -r requirements.txt
@@ -88,7 +84,6 @@ The results of the 7800 runs reported in the thesis are included in
 eredmenyek/osszes-futas.csv, so the evaluation tab works immediately. To re-run the
 experiments, first move this file aside with the "Korábbi eredmények archiválása" button.
 
-
 5. Scenarios and configurations
 
 S1, occluded pedestrian: two-way road with a zebra crossing; a pedestrian steps out from
@@ -101,7 +96,6 @@ A: on-board sensors only
 B: on-board sensors and CAM
 C: in addition, CPM from vehicles
 D: in addition, a camera-equipped RSU sending CPM
-
 
 6. Files
 
@@ -120,7 +114,6 @@ D: in addition, a camera-equipped RSU sending CPM
     requirements-pontos.txt: exact package versions used for the experiments
     olvassel.txt, readme.txt: Hungarian and English description
 
-
 7. Output fields (eredmenyek/osszes-futas.csv)
 
     utkozott:            collision occurred
@@ -135,7 +128,6 @@ D: in addition, a camera-equipped RSU sending CPM
     celv2x:              whether the crossing vehicle was V2X-equipped (S2)
     tevesriasztas:       whether the ego braked before the pedestrian started (S1)
     hiba:                error message if a run failed
-
 
 8. Troubleshooting
 
