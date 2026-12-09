@@ -1,0 +1,148 @@
+Kooperatív érzékelés (CPM) vizsgálata SUMO + TraCI környezetben
+
+Szakdolgozati melléklet
+Mester Imre Miklós: Autonóm járművek és IoT. Az IoT szerepe az önvezető autóknál.
+Nyíregyházi Egyetem, 2026
+
+A SUMO (Simulation of Urban MObility) szimulálja a forgalmat: a járműveket, a gyalogost,
+a kereszteződést és az elsőbbségi szabályokat. A TraCI interfészen keresztül a Python-program
+vezérli a saját járművet (ego), és hozzáadja a V2X-réteget: az érzékelők modelljét (látószög,
+hatótávolság, takarás), a CAM- és CPM-üzeneteket és a rádiós csatornát.
+
+
+1. Fejlesztőeszközök és verziók
+
+    SUMO 1.28.0 (eclipse-sumo Python-csomag; sumo, sumo-gui, netconvert)
+    traci, sumolib, libsumo 1.28.0 (a libsumo nem kötelező, csak gyorsít)
+    Python 3.9 vagy újabb, Tkinter (a Pythonnal együtt települ);
+    a fejlesztés és a tesztelés Python 3.15.2-vel történt
+    NumPy 1.24 vagy újabb, Matplotlib 3.7 vagy újabb
+
+A szükséges csomagokat a requirements.txt sorolja fel. A requirements.txt-ben nem pontos
+verziók vannak, hanem minimumok (például eclipse-sumo>=1.20): a pip a megadottnál újabb
+verziót is telepíthet. Így a telepítés akkor sem akad el, ha egy pontos verzió az adott
+Python-verzióhoz nem érhető el.
+A dolgozat eredményei SUMO 1.28.0-val készültek. Ha pontosan ezt a verziót szeretné:
+    pip install eclipse-sumo==1.28.0 traci==1.28.0 sumolib==1.28.0
+A kísérletekhez ténylegesen használt összes csomag pontos verzióját a
+requirements-pontos.txt rögzíti. Ugyanez a környezet így állítható elő:
+    pip install -r requirements-pontos.txt
+
+
+2. Indítás
+
+  1. Telepítse a Pythont (https://www.python.org/downloads/). A telepítő első ablakán
+     jelölje be az "Add Python to PATH" opciót.
+  2. Kattintson duplán a program.py fájlra (vagy parancssorból: python program.py).
+     A program ablaka mellett egy fekete konzolablak is megnyílik; ez a program része.
+
+Az ablak négy lapból áll:
+
+  1. Telepítés: megmutatja, mely csomagok vannak telepítve, és a hiányzókat egy
+     gombnyomással telepíti (internetkapcsolat kell).
+  2. Bemutató: egy kiválasztott futás lassítva, magyarázó rajzokkal a SUMO grafikus
+     ablakában (lásd a 3. pontot).
+  3. Kísérletsor: a teljes kísérletsor (beállításonként 10, 30 vagy 100 futás; 100-zal
+     7800 futás, ami gépenként kb. fél és három óra közötti időt vesz igénybe)
+     folyamatjelzővel, hátralévő idővel és élő eredménytáblával. Megszakítás után
+     újraindítva ott folytatja, ahol abbahagyta.
+  4. Kiértékelés: összesítő táblázatok és grafikonok, megjelenítve a programban.
+
+Az ablak alján lévő naplóban követhetők a futó programrészek üzenetei.
+
+
+3. A bemutató rajzai és színei
+
+    narancssárga autó:    a saját jármű (ego)
+    zöld vagy szürke autó: V2X-képes, illetve V2X nélküli jármű
+    sárga vagy piros:     a veszélyforrás (gyalogos vagy keresztező autó); sárga, amíg az
+                          ego nem tud róla, és piros, miután tudomást szerzett róla
+    narancs legyező:      az ego érzékelőinek látótere; a takart rész ("árnyék") kimarad
+    kék terület:          az útmenti egység (RSU) látótere (D konfiguráció)
+    az egótól a veszélyforrásig húzott vonal: zöld, ha az ego közvetlenül látja,
+                          és piros, ha valami eltakarja
+    felvillanó vonalak:   beérkező V2X-üzenetek; kék: CPM járműtől, lila: CPM az RSU-tól,
+                          türkiz: CAM, szürke: elveszett üzenet; a vastag vonal a
+                          veszélyforrásról szóló üzenet
+    piros pötty:          ahol az ego a kapott információk alapján a veszélyt sejti
+
+A fontos eseményeknél a lejátszás rövid időre megáll, és a napló időbélyeggel kiírja.
+Azonos véletlenmaggal ugyanaz a forgalmi helyzet ismétlődik, így például az A és a D
+konfiguráció ugyanazon a helyzeten hasonlítható össze.
+
+
+4. Kézi futtatás (a mappában nyitott parancssorból)
+
+    pip install -r requirements.txt
+    python kiserletekfuttatasa.py 100 4
+        teljes kísérletsor (futások száma beállításonként, párhuzamos SUMO-példányok
+        száma; folytatható)
+    python kiertekeles.py
+        összesítés és grafikonok (eredmenyek mappa, abrak mappa)
+    python bemutato.py s1 d 0.5 1003 0.5
+        bemutató (szituáció, konfiguráció, elterjedtség, véletlenmag, lejátszási sebesség)
+
+Az úthálózatokat (halozat/s1.net.xml, s2.net.xml) a program az első futáskor elkészíti.
+
+A dolgozatban szereplő 7800 futás eredményei az eredmenyek/osszes-futas.csv fájlban
+megtalálhatók, így a "4. Kiértékelés" azonnal elvégezhető. A kísérletsor újrafuttatásához
+előbb a "Korábbi eredmények archiválása" gombbal tegye félre ezt a fájlt.
+
+
+5. A vizsgált szituációk és konfigurációk
+
+S1, takart gyalogos: kétirányú út kijelölt gyalogátkelővel; közvetlenül az átkelő előtt
+    egy félig a járdán parkoló kisteherautó mögül lép ki a gyalogos.
+S2, beláthatatlan kereszteződés: a sarkon álló épület eltakarja a mellékútról érkező,
+    az elsőbbséget meg nem adó járművet.
+Mindkét szituáció úgy van időzítve, hogy beavatkozás nélkül ütközés történjen.
+
+A: csak saját szenzorok
+B: saját szenzorok és CAM
+C: ezen felül CPM a járművektől
+D: ezen felül egy kamerával felszerelt, CPM-et küldő RSU
+
+
+6. Fájlok
+
+    program.py:              indítóprogram grafikus felülettel
+    halozat mappa:           SUMO-bemenetek (*.nod.xml, *.edg.xml, s1.con.xml,
+                             *.poly.xml a takarókkal, tipusok.rou.xml, *.sumocfg)
+    halozatepites.py:        az úthálózatok elkészítése (netconvert)
+    v2xreteg.py:             V2X-réteg: érzékelés, takarás, CAM és CPM, csatorna,
+                             ütközés-előrejelzés, paraméterek
+    sumofuttatas.py:         egy futás: forgatókönyv és TraCI-vezérlési ciklus
+    kiserletekfuttatasa.py:  a kísérletsor szétosztása párhuzamos munkafolyamatokra
+    dolgozo.py:              egy munkafolyamat: a kiosztott futások elvégzése
+    kiertekeles.py:          összesítés és grafikonok
+    bemutato.py:             lassított, magyarázó rajzokkal kiegészített megjelenítés
+    requirements.txt:        a szükséges Python-csomagok (minimális verziókkal)
+    requirements-pontos.txt: a kísérletekhez ténylegesen használt csomagverziók
+    olvassel.txt, readme.txt: magyar és angol nyelvű leírás
+
+
+7. A kimenet mezői (eredmenyek/osszes-futas.csv)
+
+    utkozott:            történt-e ütközés
+    utkozesisebkmh:      az ego sebessége az ütközéskor [km/h]
+    ttudomas:            mikor szerzett az ego először tudomást a veszélyről [s]
+    tveszely:            mikor ismerte fel az ütközésveszélyt (a fékezés kezdete) [s]
+    ttcfelismereskor:    az ütközésig hátralévő idő a felismeréskor [s]
+    tutkozesnevleges:    a beavatkozás nélküli ütközés időpontja [s]
+    figyelmeztetesiido:  a felismeréstől a beavatkozás nélküli ütközésig eltelt idő [s]
+    elonytudomas:        a tudomásszerzéstől a beavatkozás nélküli ütközésig eltelt idő [s]
+    cambajtpers, cpmbajtpers: csatornaterhelés [bájt/s]
+    celv2x:              V2X-képes volt-e a keresztező jármű (S2)
+    tevesriasztas:       fékezett-e az ego a gyalogos elindulása előtt (S1)
+    hiba:                hibaüzenet, ha egy futás hibával leállt
+
+
+8. Hibaelhárítás
+
+  Ha a program.py dupla kattintásra nem indul, indítsa parancssorból (python program.py),
+  így látszik a hibaüzenet.
+  Ha a tkinter hiányzik, telepítse újra a Pythont a python.org oldalról, és jelölje be a
+  "tcl/tk and IDLE" opciót.
+  Ha a csomagtelepítés hibát jelez, ellenőrizze az internetkapcsolatot. A libsumo
+  telepítésének hibája nem gond, a program enélkül is működik, csak lassabban.
+  Ha a SUMO-ablak nem jelenik meg, várjon néhány másodpercet; a napló jelzi a hibát.

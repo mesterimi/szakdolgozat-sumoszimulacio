@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+halozat/*.net.xml
+eredmenyek/feladatok*.txt
+eredmenyek-*/
+abrak/
